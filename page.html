@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Titanium Pelican · 钛合金鹈鹕</title>
+<style>
+:root{color-scheme:dark;--gold:#f3ce92;--rule:#f3d59e35;--gap:clamp(25px,5vw,115px)}
+*{box-sizing:border-box}
+body{background:#0e0b0b;color:#fdf6e7;margin:0;font:14px 'Segoe UI','Microsoft YaHei',sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;touch-action:none;width:100%;height:100%;cursor:grab}
+canvas:active{cursor:grabbing}
+header,footer,main{position:fixed;left:var(--gap);right:var(--gap);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header{top:4.3vh}footer{bottom:4.6vh}
+.mark{display:flex;align-items:center;gap:13px;color:var(--gold)}
+.mark svg{width:43px}
+.mark b,.eyebrow,small{display:block;font:600 11px/1.6 'Segoe UI',sans-serif;letter-spacing:.27em}
+small{font:10px/1.6 Consolas,monospace;letter-spacing:.15em;color:#e6d9c499}
+.tone{padding:3px;background:#0c090980;border-radius:6px;backdrop-filter:blur(10px)}
+.tone,nav,.actions{display:flex;align-items:center;gap:6px}
+button{display:flex;cursor:pointer;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:4px;background:#100d0c55;color:#ddd2c2;font:inherit;font-size:13px;padding:10px 14px;pointer-events:auto;white-space:nowrap;transition:background .25s,border-color .25s,color .25s}
+button:hover,button.on{background:#fff1d812;border-color:color-mix(in srgb,var(--gold) 42%,transparent);color:var(--gold)}
+button:focus-visible{outline:2px solid var(--gold)}
+i{height:9px;width:9px;border-radius:100%;background:#ffcf88;box-shadow:0 0 10px #ffce8777}
+[data-theme="1"] i{background:#b8deff;box-shadow:0 0 10px #b8deff66}
+[data-theme="2"] i{background:#ff967c;box-shadow:0 0 10px #ff967c66}
+main{right:auto;display:block;top:49%;transform:translateY(-50%);max-width:36vw}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:10px;letter-spacing:.21em}
+.eyebrow:before{content:"";height:1px;width:30px;background:var(--gold)}
+h1{margin:3vh 0 0;line-height:1;font-weight:400;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:min(3.6vw,6.3vh);letter-spacing:-.04em}
+h1 span{margin:.5vh 0 0 -.025em;display:block;font:normal 900 min(8.5vw,14vh)/.98 Impact,'Arial Black',sans-serif;letter-spacing:.012em;transform:scaleX(.78);transform-origin:left;background:linear-gradient(#fff9ea 8%,var(--gold) 100%);color:transparent;background-clip:text;-webkit-background-clip:text}
+.title{color:var(--gold);letter-spacing:.23em;font-size:clamp(14px,1.25vw,25px);font-weight:500;margin:1.6vh 0 0}
+.title em{margin:0 .65em;font-style:normal;opacity:.75}
+.tech{display:flex;gap:2.4vw;padding:2.1vh 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:4vh 0;width:fit-content;min-width:81%}
+.tech div{font:normal clamp(20px,2.2vw,40px) Georgia;color:#f9e7c9}
+.tech span{display:block;letter-spacing:.13em;font:12px 'Microsoft YaHei',sans-serif;margin-top:.8vh;color:#b1a394}
+.actions{gap:12px}
+.actions button{border:1px solid var(--rule);padding:13px 22px;letter-spacing:.06em}
+#play{color:#1e1711;background:linear-gradient(120deg,#fff0ce,var(--gold));font-weight:600}
+#play:hover{filter:brightness(1.13)}
+.help{color:#baa995;font-size:12px;letter-spacing:.08em;margin-top:2.3vh}
+nav{gap:12px}
+nav button{font-size:13px;position:relative;display:block;text-align:left;padding:9px 16px 9px 12px;border-left:1px solid var(--rule);border-radius:0}
+nav button span{font:10px/1.3 Consolas;color:var(--gold);margin-right:9px}
+.right{display:flex;gap:7px}.right button{width:42px;height:42px;border:1px solid var(--rule);padding:9px;background:#171212a6}
+button svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.4}
+.clean main,.clean header,.clean footer nav,.clean #reset{display:none}
+.clean footer{justify-content:end}.clean #clean{opacity:.6}
+@media(max-aspect-ratio:1159/1000){
+header{top:calc(2vh + env(safe-area-inset-top))}.mark{gap:5px}.mark svg{width:32px}.mark b{font-size:9px}.mark small{display:none}
+.tone{gap:4px;padding:0}.tone button{padding:10px 7px;font-size:11px;gap:5px}
+main{top:0;bottom:0;right:var(--gap);transform:none;max-width:none;text-align:center}
+h1,.tech,.help,.eyebrow{display:none}.title{margin:0;position:absolute;top:10.5%;left:0;right:0;font-size:clamp(13px,2.2vh,24px);text-shadow:0 1px 8px black}
+.actions{position:absolute;bottom:calc(10.5% + env(safe-area-inset-bottom));justify-content:center;width:100%}.actions button{padding:10px 20px;background:#16130fec}
+footer{bottom:calc(2.8% + env(safe-area-inset-bottom))}nav{gap:0}nav button{font-size:12px;padding:10px 2.1vw;background:#100d0cbc}nav button span{display:none}
+.right{gap:4px}.right button{height:34px;width:34px;padding:6px}
+}
+@media(max-height:540px) and (min-aspect-ratio:116/100){
+.mark svg{width:28px}.mark small,.tech,.help{display:none}.actions button{padding:8px}.actions{margin-top:5vh}
+nav{gap:3px}nav button{padding:6px 10px;font-size:12px}nav button span{display:none}.right button{height:31px;width:31px;padding:6px}
+header{top:3%}footer{bottom:3%}.tone button{font-size:11px;padding:5px 9px}
+}
+@media(max-width:600px) and (max-height:600px){.title,.mark b{display:none}.actions{bottom:13%}}
+@media(max-width:370px){.mark b{display:none}.tone button{padding:8px 5px}.actions button{padding:10px 13px}}
+@media(max-height:680px) and (min-aspect-ratio:116/100){.actions button{padding:9px 13px}.tech{margin:3vh 0}.help{margin-top:1.7vh}}
+</style>
+</head>
+<body>
+<canvas aria-label="钛合金鹈鹕骑钻石自行车，可拖动旋转"></canvas>
+<header>
+<div class="mark"><svg viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M2 7 18 36 24 40 34 32 28 12 45 19 36 8 26 4 17 14 9 4 17 26Z"/><path d="M2 7 24 40 17 14 34 32 17 26 18 36M26 4 28 12 21 18M28 12 35 13 45 19"/></svg><div><b>STUDIO 1214</b><small>KINETIC SCULPTURE</small></div></div>
+<div class="tone" aria-label="灯光方案"><button data-theme="0" class="on"><i></i>日蚀金</button><button data-theme="1"><i></i>月光银</button><button data-theme="2"><i></i>玫瑰铜</button></div>
+</header>
+<main>
+<div class="eyebrow">Nº 01　/　KINETIC ART</div>
+<h1>The Titanium<span>PELICAN</span></h1>
+<p class="title">钛合金鹈鹕<em>×</em>钻石自行车</p>
+<div class="tech"><div>42 T<span>前齿盘</span></div><div>18 T<span>后飞轮</span></div><div>88<span>链节</span></div><div>360°<span>自由视角</span></div></div>
+<div class="actions"><button id="play">Ⅱ　暂停骑行</button><button id="orbit" aria-pressed="false"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="5"/><circle cx="12" cy="12" r="2"/><path d="m14 14 3 3-3 3"/></svg>自动环绕</button></div>
+<div class="help">拖动旋转　·　滚轮缩放　·　空格暂停</div>
+</main>
+<footer>
+<nav aria-label="切换观察位置">
+<button data-view="0" class="on"><span>01</span>全景</button><button data-view="3"><span>02</span>鸟喙</button><button data-view="1"><span>03</span>羽翼</button><button data-view="2"><span>04</span>传动</button>
+</nav>
+<div class="right"><button title="恢复初始视角" aria-label="恢复初始视角" id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg></button><button id="clean" title="隐藏或显示界面" aria-label="隐藏或显示界面"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+</footer>
+<script>try{/*CODE*/}catch(err){document.body.textContent='模型加载失败，请使用启用硬件加速并支持 WebGL 2 的浏览器。'+err.message}</script>
+</body></html>

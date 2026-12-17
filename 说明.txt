@@ -1,0 +1,5 @@
+直接打开 pelican.html 即可离线查看，浏览器需支持 WebGL 2。
+
+如需改代码，解压后在此目录用 Node.js 运行 npm ci，再运行 node build.mjs。
+修改 main.js 调整灯光、相机、交互和背景。bird.js 和 bike.js 分别负责鹈鹕与自行车，page.html 控制页面排版。
+本作品用 Codex 按复现提示词并参照 DeepSeek 的 1214 演示独立编写和调整。未使用官方演示源代码。
